@@ -23,6 +23,7 @@ export GOPATH=$HOME/go
 export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
 # scripts
 export XDG_CONFIG_HOME="$HOME/.config"
+export IPYTHONDIR="$XDG_CONFIG_HOME/ipython"
 export PATH="$XDG_CONFIG_HOME/scripts:$PATH"
 
 # use bat as the pager for man and help pages

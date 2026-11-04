@@ -1,6 +1,6 @@
 # Iniciar borders al iniciar aerospace
 after-startup-command = [
-  'exec-and-forget borders active_color=0xffF26B1D inactive_color=0xfffff width=15'
+  'exec-and-forget borders active_color=0xffF26B1D inactive_color=0xfffff width=15 order=above'
 ]
 
 # Start AeroSpace at login

@@ -1,6 +1,6 @@
 # Iniciar borders al iniciar aerospace
 after-startup-command = [
-  'exec-and-forget borders active_color=0xffF26B1D inactive_color=0xfffff width=15 order=above'
+  'exec-and-forget borders active_color=0xffF26B1D inactive_color=0xfffff width=12 order=above'
 ]
 
 # Start AeroSpace at login
@@ -69,8 +69,8 @@ run = 'layout floating'
 #                 See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 
 [gaps]
-inner.vertical=   15
-inner.horizontal= 15
+inner.vertical=   12
+inner.horizontal= 12
 outer.left =       15
 outer.bottom =     10
 outer.top =        8

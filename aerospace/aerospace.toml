@@ -72,7 +72,7 @@ run = 'layout floating'
 inner.vertical=   12
 inner.horizontal= 12
 outer.left =       15
-outer.bottom =     10
+outer.bottom =     11
 outer.top =        8
 outer.right =      15
 

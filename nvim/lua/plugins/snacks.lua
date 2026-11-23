@@ -1,8 +1,35 @@
 -- Floating setup for the editor from here: https://github.com/folke/snacks.nvim/discussions/1306
 return {
   "folke/snacks.nvim",
+  init = function()
+    -- snacks forces inline math to 1 row and adds a fixed +2 cells of width, which
+    -- stretches small formulas ($e$, $t$...). Size by the real aspect ratio instead.
+    vim.api.nvim_create_autocmd("User", {
+      pattern = "VeryLazy",
+      once = true,
+      callback = function()
+        local P = require("snacks.image.placement")
+        local state = P.state
+        P.state = function(self)
+          local s = state(self)
+          local info = self.img and self.img.info
+          if self.opts.inline and self.opts.type == "math" and s.loc.height == 1 and info then
+            local t = Snacks.image.terminal.size()
+            local aspect = info.size.width / info.dpi.width / (info.size.height / info.dpi.height)
+            s.loc.width = math.max(1, math.floor(aspect * t.cell_height / t.cell_width + 0.5))
+          end
+          return s
+        end
+      end,
+    })
+  end,
   opts = {
-    image = { enabled = true },
+    image = {
+      enabled = true,
+      math = {
+        latex = { font_size = "normalsize" }, -- default "Large" was too big
+      },
+    },
     explorer = {
       -- your explorer configuration comes here
       -- or leave it empty to use the default settings

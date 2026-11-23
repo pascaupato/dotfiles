@@ -2,23 +2,22 @@
 return {
   "folke/snacks.nvim",
   init = function()
-    -- snacks forces inline math to 1 row and adds a fixed +2 cells of width, which
-    -- stretches small formulas ($e$, $t$...). Size by the real aspect ratio instead.
+    -- Multi-line math hides its middle lines with a `conceal_lines` extmark, which
+    -- snacks forgets to drop when the placement is hidden (cursor on the equation),
+    -- so those lines stayed invisible. Drop it while hidden.
     vim.api.nvim_create_autocmd("User", {
       pattern = "VeryLazy",
       once = true,
       callback = function()
         local P = require("snacks.image.placement")
-        local state = P.state
-        P.state = function(self)
-          local s = state(self)
-          local info = self.img and self.img.info
-          if self.opts.inline and self.opts.type == "math" and s.loc.height == 1 and info then
-            local t = Snacks.image.terminal.size()
-            local aspect = info.size.width / info.dpi.width / (info.size.height / info.dpi.height)
-            s.loc.width = math.max(1, math.floor(aspect * t.cell_height / t.cell_width + 0.5))
+        local render = P._render
+        P._render = function(self, extmarks)
+          if self.hidden then
+            extmarks = vim.tbl_filter(function(e)
+              return not e.conceal_lines
+            end, extmarks)
           end
-          return s
+          return render(self, extmarks)
         end
       end,
     })

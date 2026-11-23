@@ -2,6 +2,7 @@
 return {
   "folke/snacks.nvim",
   opts = {
+    image = { enabled = true },
     explorer = {
       -- your explorer configuration comes here
       -- or leave it empty to use the default settings

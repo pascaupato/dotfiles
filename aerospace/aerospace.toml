@@ -178,9 +178,9 @@ alt-n = 'exec-and-forget open -a /Applications/Anki.app/'
     if.app-id = 'com.apple.Safari'
     run = 'move-node-to-workspace 3'
 
-[[on-window-detected]]
-    if.app-id = 'com.anthropic.claudefordesktop'
-    run = 'layout floating'
+# [[on-window-detected]]
+#     if.app-id = 'com.anthropic.claudefordesktop'
+#     run = 'layout floating'
 
 [[on-window-detected]]
     if.app-id = 'com.apple.reminders'

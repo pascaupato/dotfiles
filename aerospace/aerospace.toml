@@ -30,6 +30,9 @@ default-root-container-orientation = 'auto'
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
+# Window detection rules can't run scripts, so new Anki and Passwords windows are centered when first focused
+on-focus-changed = ['exec-and-forget $HOME/dotfiles/scripts/window-center.sh']
+
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
 # Also see: https://nikitabobko.github.io/AeroSpace/goodness#disable-hide-app
@@ -200,10 +203,15 @@ alt-n = 'exec-and-forget open -a /Applications/Anki.app/'
 
 [[on-window-detected]]
     if.app-id = 'com.apple.Passwords'
-    run = 'move-node-to-workspace 6'
+    run = ['layout floating', 'move-node-to-workspace 6']
 
 [[on-window-detected]]
     if.app-id = 'com.spotify.client'
     run = 'move-node-to-workspace 7'
 
 
+
+# Float Anki windows, sized and centered on the screen
+[[on-window-detected]]
+    if.app-id = 'net.ankiweb.launcher'
+    run = 'layout floating'

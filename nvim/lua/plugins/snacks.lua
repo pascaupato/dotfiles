@@ -122,6 +122,7 @@ return {
             cycle = true,
             preview = true, ---@diagnostic disable-line: assign-type-mismatch
             layout = {
+              backdrop = false, -- no dimmed backdrop, keep the regular background visible
               box = "horizontal",
               position = "float",
               height = 0.8,

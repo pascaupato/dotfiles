@@ -2,7 +2,6 @@
 
 # Prompt format - order matters!
 format = """
-[┌─](#4e4e4e) \
 $directory\
 $git_branch\
 $git_status\

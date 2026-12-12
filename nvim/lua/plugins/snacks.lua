@@ -2,6 +2,27 @@
 return {
   "folke/snacks.nvim",
   init = function()
+    -- Make the picker windows use the regular `Normal` background instead of
+    -- `NormalFloat`'s: any SnacksPicker* group whose bg is NormalFloat's gets Normal's.
+    local function picker_bg()
+      local float = vim.api.nvim_get_hl(0, { name = "NormalFloat", link = false }).bg
+      local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg
+      if not float or float == normal then
+        return
+      end
+      for name in pairs(vim.api.nvim_get_hl(0, {})) do
+        if name:find("^SnacksPicker") then
+          local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+          if hl.bg == float then
+            hl.bg = normal
+            vim.api.nvim_set_hl(0, name, hl)
+          end
+        end
+      end
+    end
+    vim.api.nvim_create_autocmd("User", { pattern = "SnacksPickerLoaded", callback = picker_bg })
+    vim.api.nvim_create_autocmd("ColorScheme", { callback = vim.schedule_wrap(picker_bg) })
+    vim.api.nvim_create_autocmd("FileType", { pattern = "snacks_picker_*", callback = picker_bg })
     -- Multi-line math hides its middle lines with a `conceal_lines` extmark, which
     -- snacks forgets to drop when the placement is hidden (cursor on the equation),
     -- so those lines stayed invisible. Drop it while hidden.

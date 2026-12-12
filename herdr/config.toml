@@ -37,9 +37,9 @@ auto_switch = false
 [theme.custom]
 # gray tabs and highlights (red is kept for errors only)
 accent = "#4e4e4e"
-sidebar_bg = "#191919"
-active_row_bg = "#212121"
-selection_bg = "#323232"
+sidebar_bg = "#1c1b17"
+active_row_bg = "#2a2823"
+selection_bg = "#3a3832"
 red = "#ff5454"
 green = "#8cc85f"
 [terminal]

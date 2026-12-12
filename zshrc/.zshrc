@@ -109,7 +109,7 @@ compinit
 # fzf
 # moonfly (upstream extras/moonfly-fzf.sh), bg left to the terminal, red for matches and pointer
 # previous: hl:cyan,info:blue,prompt:green,pointer:magenta,marker:yellow,spinner:cyan,header:blue,border:cyan
-export FZF_DEFAULT_OPTS="--color=fg:#b2b2b2,bg:-1,fg+:#e4e4e4,bg+:#262626,gutter:-1,hl:#ff5454,hl+:#ff5454,info:#cfcfb0,prompt:#80a0ff,pointer:#ff5454,marker:#8cc85f,spinner:#36c692,header:#80a0ff,border:#2e2e2e,label:#808080"
+export FZF_DEFAULT_OPTS="--color=fg:#b2b2b2,bg:-1,fg+:#e4e4e4,bg+:#2a2823,gutter:-1,hl:#ff5454,hl+:#ff5454,info:#cfcfb0,prompt:#80a0ff,pointer:#ff5454,marker:#8cc85f,spinner:#36c692,header:#80a0ff,border:#2e2e2e,label:#808080"
 command -v fzf >/dev/null && eval "$(fzf --zsh)"
 
 # zoxide

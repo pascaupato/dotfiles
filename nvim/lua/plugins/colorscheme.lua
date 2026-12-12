@@ -6,7 +6,7 @@ return {
     lazy = false,
     priority = 1000,
     init = function()
-      -- use the terminal background (Ghostty #121212, Ashen-like) instead of moonfly's #080808
+      -- use the terminal background (Ghostty #181714, dark bone) instead of moonfly's #080808
       vim.g.moonflyTransparent = true
     end,
   },

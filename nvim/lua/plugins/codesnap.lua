@@ -1,5 +1,6 @@
 return {
 	"mistricky/codesnap.nvim",
+	enabled = vim.fn.has("mac") == 1, -- needs a Rust build + a GUI clipboard; Mac only
 	build = "make build_generator",
 	keys = {
 		{

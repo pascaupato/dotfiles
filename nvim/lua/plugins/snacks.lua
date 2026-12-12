@@ -9,6 +9,9 @@ return {
       pattern = "VeryLazy",
       once = true,
       callback = function()
+        if vim.fn.has("mac") ~= 1 then
+          return
+        end
         local P = require("snacks.image.placement")
         local render = P._render
         P._render = function(self, extmarks)
@@ -24,7 +27,7 @@ return {
   end,
   opts = {
     image = {
-      enabled = true,
+      enabled = vim.fn.has("mac") == 1, -- kitty graphics + tectonic, Mac only
       math = {
         latex = { font_size = "normalsize" }, -- default "Large" was too big
       },

@@ -19,6 +19,7 @@
 return {
   {
     "lervag/vimtex",
+    enabled = vim.fn.has("mac") == 1, -- Preview/open viewer, Mac only
     init = function()
       -- snacks.image hides math with an extmark, but vimtex's own conceal (ₑ, α...)
       -- still draws leftovers of the source behind the image

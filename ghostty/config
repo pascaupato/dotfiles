@@ -1,5 +1,5 @@
-# Standar theme
-theme=TokyoNight
+# Standard theme: moonfly (built into Ghostty). Previous: TokyoNight
+theme=Moonfly
 
 # Crazy big size so that I wont lose my eyes
 font-size = 22

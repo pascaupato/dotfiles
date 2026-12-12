@@ -29,8 +29,18 @@ onboarding = false
 # red = "#ff6188"
 # green = "#a6e3a1"
 
-name = "tokyo-night"
+# moonfly: take the terminal's own ANSI colours (Ghostty's Moonfly) and pin the UI tokens.
+# Previous: name = "tokyo-night" with no custom block.
+name = "terminal"
 auto_switch = false
+
+[theme.custom]
+accent = "#ff5454"
+sidebar_bg = "#121212"
+active_row_bg = "#1c1c1c"
+selection_bg = "#303030"
+red = "#ff5454"
+green = "#8cc85f"
 [terminal]
 # Executable used for new interactive panes.
 # Empty means $SHELL, then /bin/sh.

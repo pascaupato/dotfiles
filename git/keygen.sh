@@ -11,9 +11,9 @@ keyName=$1
 email=$2
 
 # Generate SSH key with the correct syntax
-# The -t flag specifies the type of key (like rsa, ed25519)
+# The -t flag specifies the type of key (ed25519: modern, short keys; use rsa only for very old servers)
 # Using "id_$keyName" as the filename
-ssh-keygen -t rsa -f ~/.ssh/id_$keyName -C "$email"
+ssh-keygen -t ed25519 -f ~/.ssh/id_$keyName -C "$email"
 
 # Start the SSH agent
 eval "$(ssh-agent -s)"

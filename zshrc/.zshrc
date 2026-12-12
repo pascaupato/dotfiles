@@ -8,35 +8,33 @@
 # ===
 
 
-# PATH
-export PATH="/usr/local/bin:/usr/local/sbin:/opt/local/bin:$PATH"
-export PATH="/Users/tito/.local/bin:$PATH"
-# obsidian
-export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
-# homebrew
-export PATH="/opt/homebrew/opt/python@2/libexec/bin:$PATH"
-export PATH="/opt/homebrew/bin:$PATH"
-# rust
-export PATH="/Users/tito/.cargo/bin:$PATH"
-# go
+# base paths (shared by every machine)
+export XDG_CONFIG_HOME="$HOME/.config"
+export DOTFILES="$HOME/dotfiles"
+export ZSH="$DOTFILES/zshrc"
+export PATH="$HOME/.local/bin:$PATH"
 export GOPATH=$HOME/go
 export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
-# scripts
-export XDG_CONFIG_HOME="$HOME/.config"
 export IPYTHONDIR="$XDG_CONFIG_HOME/ipython"
+
+# OS specific config: zshrc.mac or zshrc.linux (env, PATH, EDITOR, plugin dir, OS aliases)
+case "$OSTYPE" in
+  darwin*) ZSH_OS="mac" ;;
+  linux*)  ZSH_OS="linux" ;;
+esac
+[[ -r "$ZSH/zshrc.$ZSH_OS" ]] && source "$ZSH/zshrc.$ZSH_OS"
+
+# rust and scripts (after the OS file so they keep priority)
+export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$XDG_CONFIG_HOME/scripts:$PATH"
 
 # use bat as the pager for man and help pages
+if command -v bat >/dev/null; then
 export MANPAGER="sh -c 'awk '\''{ gsub(/\x1B\[[0-9;]*m/, \"\", \$0); gsub(/.\x08/, \"\", \$0); print }'\'' | bat -p -lman'"
 alias -g -- -h='-h 2>&1 | bat --language=help --style=plain'
 alias -g -- --help='--help 2>&1 | bat --language=help --style=plain'
+fi
 
-# other
-export MANPATH=$MANPATH:/opt/homebrew/share/man
-export DOTFILES="$HOME/dotfiles"
-export ZSH="$DOTFILES/zshrc"
-# Esto pone zsh automáticamente en vi mode.  
-export EDITOR="/opt/homebrew/bin/nvim"
 export FUNCNEST=100000
 # colors in tmux
 export TERM="xterm-256color"
@@ -78,13 +76,10 @@ alias .....="cd ../../../.."
 alias ......="cd ../../../../.."
 
 # bat
-alias cat="bat"
+command -v bat >/dev/null && alias cat="bat"
 
 # remote
 alias guernika="ssh -p 22 a0495775@guernika.lab.inf.uc3m.es"
-
-# vm
-alias utm="utmctl"
 
 # nmap
 alias nm="nmap -sC -sV -oN nmap"
@@ -94,16 +89,12 @@ alias cl='clear'
 alias t="tmux"
 alias f="fzf"
 alias nv="nvim"
-alias ls="lsd"
-alias ll="lsd -l"
-alias lsa="lsd -la"
-alias lst="lsd -t"
+if command -v lsd >/dev/null; then
+  alias ls="lsd" ll="lsd -l" lsa="lsd -la" lst="lsd -t"
+fi
 alias py="python3"
-alias cd="z"
 
-# other
-alias findwifipass="security find-generic-password -wa"
-alias unixtime="date +%s |pbcopy"
+# OS specific aliases live in zshrc.mac / zshrc.linux
 
 
 # ===
@@ -118,18 +109,18 @@ compinit
 # fzf
 # colors adapt to the terminal theme (fg/bg left as-is), accents for interactive elements
 export FZF_DEFAULT_OPTS="--color=fg:-1,bg:-1,fg+:-1,bg+:-1,hl:cyan,hl+:cyan,info:blue,prompt:green,pointer:magenta,marker:yellow,spinner:cyan,header:blue,border:cyan,label:cyan"
-eval "$(fzf --zsh)"
+command -v fzf >/dev/null && eval "$(fzf --zsh)"
 
 # zoxide
-eval "$(zoxide init zsh)"
+command -v zoxide >/dev/null && { eval "$(zoxide init zsh)"; alias cd="z"; }
 
 # starship
 #   change the default config dir
 export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
-eval "$(starship init zsh)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
 
-# tv 
-eval "$(tv init zsh)"
+# tv
+command -v tv >/dev/null && eval "$(tv init zsh)"
 
 # ===
 # PLUGINS:
@@ -141,10 +132,11 @@ eval "$(tv init zsh)"
 
 # fzf-tab
 # NOTE: must load after compinit, but before plugins that wrap zle widgets (autosuggestions, syntax-highlighting)
-source "$(brew --prefix)/share/fzf-tab/fzf-tab.zsh"
+# ZSH_PLUGIN_DIR is set in the OS file; each plugin lives in $ZSH_PLUGIN_DIR/<name>/<name>.zsh
+[[ -r "$ZSH_PLUGIN_DIR/fzf-tab/fzf-tab.zsh" ]] && source "$ZSH_PLUGIN_DIR/fzf-tab/fzf-tab.zsh"
 
 # autosuggestions
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+[[ -r "$ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && source "$ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh"
 # key bindings for autosuggest
 bindkey '^w' autosuggest-execute
 bindkey '^e' autosuggest-accept
@@ -154,7 +146,7 @@ bindkey '^k' up-line-or-search
 bindkey '^j' down-line-or-search
 
 # syntax highlighting
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+[[ -r "$ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && source "$ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 # smarter completions
 # NOTE: must be loaded AFTER compinit
@@ -163,7 +155,7 @@ zstyle ':completion:*' menu select=2
 zstyle ':completion:*:descriptions' format '%F{white}[%d]%f'
 export LS_COLORS="di=34:fi=15:ln=36:pi=33:so=35:do=33:bd=33:cd=33:ex=32"
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
-source <(carapace _carapace)
+command -v carapace >/dev/null && source <(carapace _carapace)
 
 # fzf-tab display: boxed popup, bordered, capped to terminal height
 zstyle ':fzf-tab:*' fzf-flags '--border' '--height=40%' '--layout=reverse'

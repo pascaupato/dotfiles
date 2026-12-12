@@ -1,0 +1,15 @@
+# Linux (servers over ssh) specific zsh config. Sourced from .zshrc when $OSTYPE is linux*.
+
+export EDITOR="nvim"
+
+# history (macOS already sets this up)
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS
+
+# zsh plugins, git cloned into this folder (no package manager)
+export ZSH_PLUGIN_DIR="$HOME/.local/share/zsh"
+
+# aliases
+alias unixtime="date +%s"

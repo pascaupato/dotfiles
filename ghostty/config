@@ -1,5 +1,8 @@
 # Standard theme: moonfly (built into Ghostty). Previous: TokyoNight
 theme=Moonfly
+# Ashen ground instead of moonfly #080808 (a little lighter)
+background = 121212
+cursor-text = 121212
 
 # Crazy big size so that I wont lose my eyes
 font-size = 22

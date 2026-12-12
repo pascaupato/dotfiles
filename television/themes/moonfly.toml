@@ -2,7 +2,7 @@
 #   [ui]
 #   theme = "moonfly"
 # general
-background = '#080808'
+background = '#121212'
 border_fg = '#323437'
 text_fg = '#bdbdbd'
 dimmed_text_fg = '#808080'
@@ -19,9 +19,9 @@ match_fg = '#ff5454'
 # preview
 preview_title_fg = '#cf87e8'
 # modes
-channel_mode_fg = '#080808'
+channel_mode_fg = '#121212'
 channel_mode_bg = '#ff5454'
-remote_control_mode_fg = '#080808'
+remote_control_mode_fg = '#121212'
 remote_control_mode_bg = '#8cc85f'
-action_picker_mode_fg = '#080808'
+action_picker_mode_fg = '#121212'
 action_picker_mode_bg = '#cf87e8'

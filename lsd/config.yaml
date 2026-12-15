@@ -1,0 +1,4 @@
+# lsd: use the moonfly colours in colors.yaml (file names still follow LS_COLORS from .zshrc)
+color:
+  when: auto
+  theme: custom

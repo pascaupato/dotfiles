@@ -1,0 +1,40 @@
+# moonfly-ish colours for lsd metadata (256-colour codes, closest to the moonfly palette)
+# 113 green #87d75f, 186 khaki #d7d787, 203 red #ff5f5f, 176 violet #d787d7, 80 turquoise #5fd7d7
+user: 252
+group: 246
+permission:
+  read: 113
+  write: 186
+  exec: 203
+  exec-sticky: 176
+  no-access: 241
+  octal: 80
+  acl: 80
+  context: 80
+date:
+  hour-old: 113
+  day-old: 186
+  older: 246
+size:
+  none: 241
+  small: 252
+  medium: 186
+  large: 203
+inode:
+  valid: 176
+  invalid: 241
+links:
+  valid: 176
+  invalid: 241
+tree-edge: 238
+git-status:
+  default: 246
+  unmodified: 246
+  ignored: 241
+  new-in-index: 113
+  new-in-workdir: 113
+  typechange: 186
+  deleted: 203
+  renamed: 113
+  modified: 186
+  conflicted: 203

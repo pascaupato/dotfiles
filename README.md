@@ -22,6 +22,10 @@ Personal collection of dotfiles. I use these tools.
 
 ## Theme
 
-Going towards a bluish theme mixed with tokyonight as a default for anything new not to overthink it.
+**moonfly** everywhere (bluz71): dark-bone #181714 background (warm, matches Obsidian's Bone light mode), vivid code colours, red #ff5454 as the accent, green #8cc85f for success.
+- Ghostty `theme=Moonfly` (built in), Neovim `bluz71/vim-moonfly-colors`, bat `ansi` (follows the terminal), herdr `terminal` + custom tokens.
+- starship: square `┌─` / `└─▶` connector, white arrow, green ✓ / red ✗.
+- fzf from moonfly's upstream extras, lsd `colors.yaml`, tv `themes/moonfly.toml` (set `theme = "moonfly"` under `[ui]` in the local tv config).
+- Rollback: everything before this lives at commit `8387e46` (Tokyo Night).
 
 **Fontwise** I've stuck with Monaspace Argon for some while now.

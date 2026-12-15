@@ -107,8 +107,9 @@ autoload -Uz compinit
 compinit
 
 # fzf
-# colors adapt to the terminal theme (fg/bg left as-is), accents for interactive elements
-export FZF_DEFAULT_OPTS="--color=fg:-1,bg:-1,fg+:-1,bg+:-1,hl:cyan,hl+:cyan,info:blue,prompt:green,pointer:magenta,marker:yellow,spinner:cyan,header:blue,border:cyan,label:cyan"
+# moonfly (upstream extras/moonfly-fzf.sh), bg left to the terminal, red for matches and pointer
+# previous: hl:cyan,info:blue,prompt:green,pointer:magenta,marker:yellow,spinner:cyan,header:blue,border:cyan
+export FZF_DEFAULT_OPTS="--color=fg:#b2b2b2,bg:-1,fg+:#e4e4e4,bg+:#2a2823,gutter:-1,hl:#ff5454,hl+:#ff5454,info:#cfcfb0,prompt:#80a0ff,pointer:#ff5454,marker:#8cc85f,spinner:#36c692,header:#80a0ff,border:#2e2e2e,label:#808080"
 command -v fzf >/dev/null && eval "$(fzf --zsh)"
 
 # zoxide
@@ -153,7 +154,8 @@ bindkey '^j' down-line-or-search
 export CARAPACE_BRIDGES='zsh'
 zstyle ':completion:*' menu select=2
 zstyle ':completion:*:descriptions' format '%F{white}[%d]%f'
-export LS_COLORS="di=34:fi=15:ln=36:pi=33:so=35:do=33:bd=33:cd=33:ex=32"
+# moonfly via the terminal ANSI palette: bold blue dirs, turquoise links, green executables. Previous: di=34
+export LS_COLORS="di=1;34:fi=15:ln=36:pi=33:so=35:do=33:bd=33:cd=33:ex=1;32"
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 command -v carapace >/dev/null && source <(carapace _carapace)
 

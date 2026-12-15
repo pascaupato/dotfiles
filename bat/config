@@ -1,7 +1,7 @@
 # This file contains the configuration for the bat command
 
 # Set the theme
---theme="Nord"
+--theme="ansi"   # follows the terminal palette (moonfly). Previous: Nord
 
 # What to show
 --style="numbers,changes,header,header-filesize"

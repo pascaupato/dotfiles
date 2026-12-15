@@ -1,0 +1,27 @@
+# moonfly theme for television (tv). Enable it in ~/.config/television/config.toml:
+#   [ui]
+#   theme = "moonfly"
+# general
+background = '#181714'
+border_fg = '#2a2823'
+text_fg = '#e6e2d8'
+dimmed_text_fg = '#808080'
+# input
+input_text_fg = '#ff5454'
+result_count_fg = '#808080'
+# results
+result_name_fg = '#80a0ff'
+result_line_number_fg = '#e3c78a'
+result_value_fg = '#b2b2b2'
+selection_fg = '#e4e4e4'
+selection_bg = '#2a2823'
+match_fg = '#ff5454'
+# preview
+preview_title_fg = '#cf87e8'
+# modes
+channel_mode_fg = '#181714'
+channel_mode_bg = '#ff5454'
+remote_control_mode_fg = '#181714'
+remote_control_mode_bg = '#8cc85f'
+action_picker_mode_fg = '#181714'
+action_picker_mode_bg = '#cf87e8'

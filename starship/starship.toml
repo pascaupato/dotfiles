@@ -2,7 +2,6 @@
 
 # Prompt format - order matters!
 format = """
-[╭─](blue) \
 $directory\
 $git_branch\
 $git_status\
@@ -10,17 +9,15 @@ $python\
 $golang\
 $cmd_duration\
 $line_break\
-[╰─](blue) $status$character"""
+[└─](#4e4e4e)[▶](bold #e4e4e4) $status"""
 
 # Timeout for starship (ms)
 command_timeout = 500
 
-[character]
-success_symbol = "[❯](bold blue)"
-error_symbol = "[❯](bold red)"
+# moonfly palette. The white ▶ above replaces $character; $status shows ✓ / ✗.
 
 [directory]
-style = "bold cyan"
+style = "bold #e4e4e4"
 format = "[$path]($style) "
 truncation_length = 3
 truncate_to_repo = false
@@ -28,11 +25,11 @@ truncation_symbol = "…/"
 
 [git_branch]
 symbol = "\ue725 "  # Nerd Font git branch icon (nf-dev-git_branch)
-style = "bold purple"
+style = "bold #ff5454"
 format = "on [$symbol$branch]($style) "
 
 [git_status]
-style = "bold yellow"
+style = "bold #e3c78a"
 format = "([$all_status$ahead_behind]($style) )"
 conflicted = "\uf0e7 "  # nf-fa-bolt
 ahead = "⇡${count} "
@@ -47,7 +44,7 @@ deleted = "✘${count} "
 
 [python]
 symbol = "\ue73c "  # Nerd Font python icon (nf-dev-python)
-style = "bold blue"
+style = "bold #80a0ff"
 format = 'via [$symbol$virtualenv]($style) '
 detect_extensions = []
 detect_files = [".python-version", "Pipfile", "pyproject.toml", "requirements.txt"]
@@ -55,7 +52,7 @@ detect_folders = []
 
 [golang]
 symbol = "\ue627 "  # Nerd Font go gopher icon (nf-dev-go)
-style = "bold cyan"
+style = "bold #79dac8"
 format = "via [$symbol$version]($style) "
 detect_extensions = ["go"]
 detect_files = ["go.mod", "go.sum"]
@@ -63,15 +60,15 @@ detect_folders = []
 
 [cmd_duration]
 min_time = 500
-style = "bold yellow"
+style = "bold #e3c78a"
 format = "took [$duration]($style) "
 show_milliseconds = false
 
 [status]
 disabled = false
 format = "[$symbol]($style) "
-success_symbol = "[✓](bold green)"
-symbol = "[✗](bold red)"
+success_symbol = "[✓](bold #8cc85f)"
+symbol = "[✗](bold #ff5454)"
 map_symbol = false
 
 [line_break]
